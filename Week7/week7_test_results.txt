@@ -1,0 +1,55 @@
+WEEK 7 - RECOMMENDATION ENGINE TEST RESULTS
+
+Test listing:
+ID: 1118422731
+City: Beverly Hills
+List Price: $3,950,000
+Status: Active
+
+Test outcome:
+SUCCESS - Top 5 recommendations generated.
+
+Recommendation results:
+
+1. Listing ID: 1112903768
+   Similarity Score: 75.12
+   City: Beverly Hills
+   Price: $6,295,000
+   Comparable Sales: 30
+   Price Difference: +22.4%
+
+2. Listing ID: 1076682487
+   Similarity Score: 67.27
+   City: Monte Sereno
+   Price: $3,989,000
+   Comparable Sales: 6
+   Price Difference: +18.8%
+
+3. Listing ID: 1075544486
+   Similarity Score: 65.92
+   City: Beverly Hills
+   Price: $29,995,000
+   Comparable Sales: 11
+   Price Difference: +162.6%
+
+4. Listing ID: 1107068250
+   Similarity Score: 65.34
+   City: Los Angeles
+   Price: $3,695,000
+   Comparable Sales: 298
+   Price Difference: +11.1%
+
+5. Listing ID: 1096979054
+   Similarity Score: 57.71
+   City: Big Bear City
+   Price: $885,000
+   Comparable Sales: 4
+   Price Difference: -34.8%
+
+Status:
+Hybrid similarity scoring and comparable-sales
+price assessment successfully executed.
+
+Known limitation:
+Comparable-sales calculations currently filter by
+city, square footage, and sale date, but not property type.
