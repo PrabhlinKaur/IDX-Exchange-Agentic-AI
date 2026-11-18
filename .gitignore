@@ -35,3 +35,10 @@ npm-debug.log*
 # Temporary files
 *.tmp
 *.bak
+
+# Generated RAG embeddings
+Week8/document_index.json
+
+# Python cache files
+__pycache__/
+*.py[cod]
