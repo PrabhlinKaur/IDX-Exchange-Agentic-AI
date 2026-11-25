@@ -42,3 +42,7 @@ Week8/document_index.json
 # Python cache files
 __pycache__/
 *.py[cod]
+
+# Week6 local environment and generated embeddings
+Week6/.venv312/
+Week6/listing_embeddings.json
