@@ -1,14 +1,12 @@
-import { getSession } from "./sessionMemory";
-import { unifiedPropertySearch } from "../Week3/unifiedPropertySearch";
-import type { PropertyFilters } from "../Week3/propertyQueries";
+import { getSession, updateSession } from "./sessionMemory.ts";
+import { searchProperties, type PropertyFilters } from "../Week3/propertyQueries.ts";
+import { formatProperties, type PropertyListing } from "../Week3/formatProperties.ts";
 
 export async function searchFromSession(
   userId: string
 ): Promise<string> {
-  // Retrieve the user's saved preferences
   const session = getSession(userId);
 
-  // Convert session preferences into MLS search filters
   const filters: PropertyFilters = {
     city: session.city ?? null,
     maxPrice: session.maxPrice ?? null,
@@ -23,12 +21,15 @@ export async function searchFromSession(
           : "No",
   };
 
-  // Search the existing Week 3 MLS database
-  const results = await unifiedPropertySearch(
-    filters,
-    "active",
-    1
-  );
+  const properties = await searchProperties(filters, 1);
 
-  return results;
+  // Save the raw property records for Week9 recommendations.
+  updateSession(userId, { lastResults: properties });
+
+  return [
+    "Active Property Results",
+    "Page: 1",
+    "",
+    formatProperties(properties as PropertyListing[]),
+  ].join("\n");
 }

@@ -46,3 +46,6 @@ __pycache__/
 # Week6 local environment and generated embeddings
 Week6/.venv312/
 Week6/listing_embeddings.json
+
+# Local IDX Exchange session data
+.idx_sessions.json

@@ -1,12 +1,12 @@
-import { getMarketStatistics } from "./marketStatistics";
-import { getMonthlyMarketTrends } from "./monthlyMarketTrends";
+import { getMarketStatistics } from "./marketStatistics.ts";
+import { getMonthlyMarketTrends } from "./monthlyMarketTrends.ts";
 
 import {
   formatCurrency,
   formatPercentage,
   formatDays,
   formatPricePerSqFt,
-} from "./formatMarketStatistics";
+} from "./formatMarketStatistics.ts";
 
 export async function generateMarketReport(city: string): Promise<string> {
   const statistics = await getMarketStatistics(city);

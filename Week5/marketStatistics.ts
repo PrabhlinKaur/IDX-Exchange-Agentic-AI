@@ -1,4 +1,4 @@
-import { pool } from "../Week3/dbConnection";
+import { pool } from "../Week3/dbConnection.ts";
 import type { RowDataPacket } from "mysql2";
 
 interface MarketStatistics extends RowDataPacket {
