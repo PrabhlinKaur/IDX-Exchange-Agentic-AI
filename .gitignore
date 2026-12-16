@@ -49,3 +49,7 @@ Week6/listing_embeddings.json
 
 # Local IDX Exchange session data
 .idx_sessions.json
+
+# Local email drafts and generated document-index backups
+.idx_email_drafts.json
+Week8/document_index.backup-*.json

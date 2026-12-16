@@ -22,13 +22,25 @@ The orchestrator also supports email drafting.
 
 ## Command
 
-Run:
+Use the OpenClaw `exec` tool with a shell command that contains only environment-variable references:
 
 ```bash
-node --experimental-strip-types {baseDir}/../runOrchestrator.ts "<user request>" "<user ID>"
+node --experimental-strip-types {baseDir}/../runOrchestrator.ts "$IDX_EXCHANGE_QUERY" "$IDX_EXCHANGE_USER_ID"
 ```
 
-Replace `{baseDir}` with the Week9 directory path.
+Set the `exec` tool's `workdir` to the IDX Exchange project directory and pass the raw request and user ID through its separate `env` object:
+
+```json
+{
+  "workdir": "<IDX Exchange project directory>",
+  "env": {
+    "IDX_EXCHANGE_QUERY": "<raw user request>",
+    "IDX_EXCHANGE_USER_ID": "<user ID>"
+  }
+}
+```
+
+Replace `{baseDir}` with the Week9 directory path. Do not interpolate the raw user request directly into the shell command. The quoted environment-variable expansions preserve dollar signs, quotation marks, whitespace, and other shell-special characters as argument contents.
 
 ## Examples
 

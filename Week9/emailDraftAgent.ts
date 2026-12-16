@@ -1,15 +1,15 @@
+import { randomUUID } from "node:crypto";
+import type { OrchestratorResult } from "./agentRegistry.ts";
+
 export async function emailDraftAgent(
   content: string
-): Promise<string> {
+): Promise<OrchestratorResult> {
   const existingEmail = content.indexOf("Subject:");
-
-  if (existingEmail !== -1) {
-    return content.slice(existingEmail).trim();
-  }
-
   const date = new Date().toLocaleDateString("en-US");
 
-  return `
+  const draft = existingEmail !== -1
+    ? content.slice(existingEmail).trim()
+    : `
 Subject: Property and Market Summary
 
 Hello,
@@ -25,4 +25,14 @@ IDX Exchange Team
 
 Prepared on: ${date}
 `.trim();
+
+  const [subjectLine, ...bodyLines] = draft.split("\n");
+
+  return {
+    kind: "email_draft",
+    status: "pending_approval",
+    draftId: randomUUID(),
+    subject: subjectLine.replace(/^Subject:\s*/, "").trim(),
+    body: bodyLines.join("\n").trim(),
+  };
 }

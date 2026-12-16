@@ -30,7 +30,9 @@ async function main() {
 
   try {
     const response = await orchestrate(query, userId, agents);
-    console.log(response);
+    console.log(
+      typeof response === "string" ? response : JSON.stringify(response)
+    );
   } catch (error) {
     console.error("IDX Exchange orchestration failed:", error);
     process.exitCode = 1;
