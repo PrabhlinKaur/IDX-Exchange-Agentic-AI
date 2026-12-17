@@ -4,6 +4,12 @@ import os
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+# Use the project-local Gemini configuration when the parent process has not
+# already supplied it.  Existing environment variables remain authoritative.
+load_dotenv(Path(__file__).parent.parent / "Week6" / ".env", override=False)
+
 from google import genai
 from google.genai import types
 from db_connection import get_connection
@@ -166,6 +172,24 @@ def get_property(listing_id):
 
 def create_property_text(property_data):
     """Build the same source text used by the Week 6 listing builder."""
+
+    required_fields = (
+        "L_Type_",
+        "L_City",
+        "L_Keyword2",
+        "LM_Dec_3",
+        "LM_Int2_3",
+        "YearBuilt",
+        "L_SystemPrice",
+        "L_Remarks",
+    )
+    if any(
+        field not in property_data
+        or property_data[field] is None
+        or (isinstance(property_data[field], str) and not property_data[field].strip())
+        for field in required_fields
+    ):
+        raise ValueError("Listing data is incomplete for embedding generation.")
 
     return f"""
     Property Type: {property_data["L_Type_"]}

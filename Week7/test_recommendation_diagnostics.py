@@ -165,6 +165,21 @@ def test_embedding_api_value_error_is_diagnosed_separately():
     assert failure["validation_reason"] is None
 
 
+def test_missing_listing_data_fails_before_embedding_request():
+    incomplete_target = dict(TARGET)
+    del incomplete_target["L_Remarks"]
+    with patch.object(engine.os, "getenv", return_value="test-key"), \
+         patch.object(engine.genai, "Client") as client:
+        try:
+            engine.generate_missing_target_embedding(incomplete_target)
+        except ValueError as error:
+            assert str(error) == "Listing data is incomplete for embedding generation."
+        else:
+            raise AssertionError("incomplete listing data was accepted")
+
+    client.assert_called_once()
+
+
 def test_valid_embedding_response_requires_exactly_768_numeric_values():
     class FakeModels:
         @staticmethod
@@ -246,5 +261,6 @@ if __name__ == "__main__":
     test_embedding_failure_is_diagnosed_without_replacing_fallback_behavior()
     test_valid_embedding_response_requires_exactly_768_numeric_values()
     test_malformed_embedding_responses_fail_without_fabrication()
+    test_missing_listing_data_fails_before_embedding_request()
     test_stored_embedding_validation_keeps_only_valid_768_vectors()
     print("PASS: recommendation diagnostic tests.")
